@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Activity, Menu, X, ChevronRight, User as UserIcon, LogOut } from "lucide-react";
+import { Menu, X, ChevronRight, User as UserIcon, LogOut } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { AuthModal } from "@/components/auth/AuthModal";
 
@@ -43,15 +43,9 @@ export function Navbar({ currentRoute }: NavbarProps) {
             href="#"
             className="flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-white/50 rounded-lg p-1"
           >
-            <div className={`flex h-8 w-8 items-center justify-center rounded-lg shadow-sm transition group-hover:scale-105 ${
-              isDarkFont ? "bg-slate-950 text-white" : "bg-white/90 text-sky-800 group-hover:bg-white"
-            }`}>
-              <Activity className="h-5 w-5 stroke-[2.5]" />
-            </div>
             <div className="flex flex-col">
-              <span className={`text-xl font-bold tracking-tight drop-shadow-md ${
-                isDarkFont ? "text-slate-950" : "text-white"
-              }`}>
+              <span className={`text-xl font-bold tracking-tight drop-shadow-md ${isDarkFont ? "text-slate-950" : "text-white"
+                }`}>
                 AI-AQI
               </span>
             </div>
@@ -65,15 +59,14 @@ export function Navbar({ currentRoute }: NavbarProps) {
                 <a
                   key={link.label}
                   href={link.href}
-                  className={`relative transition focus:outline-none after:absolute after:bottom-0 after:left-0 after:h-[2px] after:transition-all ${
-                    isDarkFont
+                  className={`relative transition focus:outline-none after:absolute after:bottom-0 after:left-0 after:h-[2px] after:transition-all ${isDarkFont
                       ? isActive
                         ? "text-slate-950 font-bold after:bg-slate-950 after:w-full"
                         : "text-slate-800 hover:text-slate-950 after:bg-slate-950 after:w-0 hover:after:w-full"
                       : isActive
                         ? "text-white font-semibold after:bg-white after:w-full"
                         : "text-white/80 hover:text-white after:bg-white after:w-0 hover:after:w-full"
-                  }`}
+                    }`}
                 >
                   {link.label}
                 </a>
@@ -87,17 +80,15 @@ export function Navbar({ currentRoute }: NavbarProps) {
               <div className="relative">
                 <button
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                  className={`flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md transition ${
-                    isDarkFont
+                  className={`flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md transition ${isDarkFont
                       ? "border-slate-900/30 bg-slate-900/10 text-slate-900 hover:bg-slate-900/20"
                       : "border-white/30 bg-white/15 text-white hover:bg-white/25"
-                  }`}
+                    }`}
                 >
                   <UserIcon className={`h-3.5 w-3.5 ${isDarkFont ? "text-slate-700" : "text-sky-200"}`} />
                   <span>{userProfile?.full_name || user.email?.split("@")[0]}</span>
-                  <span className={`rounded px-1.5 py-0.5 text-[10px] uppercase font-bold ${
-                    isDarkFont ? "bg-slate-900 text-white" : "bg-sky-500/30 text-sky-200"
-                  }`}>
+                  <span className={`rounded px-1.5 py-0.5 text-[10px] uppercase font-bold ${isDarkFont ? "bg-slate-900 text-white" : "bg-sky-500/30 text-sky-200"
+                    }`}>
                     {userProfile?.role || "Patient"}
                   </span>
                 </button>
@@ -123,21 +114,19 @@ export function Navbar({ currentRoute }: NavbarProps) {
               <>
                 <button
                   onClick={() => handleOpenAuth("signin")}
-                  className={`text-sm font-medium transition focus:outline-none focus:ring-1 rounded-full px-3 py-1.5 ${
-                    isDarkFont
+                  className={`text-sm font-medium transition focus:outline-none focus:ring-1 rounded-full px-3 py-1.5 ${isDarkFont
                       ? "text-slate-900 hover:text-black focus:ring-slate-900/40"
                       : "text-white/90 hover:text-white focus:ring-white/40"
-                  }`}
+                    }`}
                 >
                   Sign In
                 </button>
                 <button
                   onClick={() => handleOpenAuth("signup")}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold shadow-md transition hover:shadow-lg focus:outline-none ${
-                    isDarkFont
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold shadow-md transition hover:shadow-lg focus:outline-none ${isDarkFont
                       ? "bg-slate-950 text-white hover:bg-slate-900 focus:ring-2 focus:ring-slate-900"
                       : "bg-white text-sky-800 hover:bg-white/90 focus:ring-2 focus:ring-white/60"
-                  }`}
+                    }`}
                 >
                   <span>Join AI-AQI</span>
                   <ChevronRight className="h-4 w-4" />
@@ -152,11 +141,10 @@ export function Navbar({ currentRoute }: NavbarProps) {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-expanded={mobileMenuOpen}
             aria-label="Toggle navigation menu"
-            className={`flex h-9 w-9 items-center justify-center rounded-lg border backdrop-blur-sm transition md:hidden focus:outline-none focus:ring-2 ${
-              isDarkFont
+            className={`flex h-9 w-9 items-center justify-center rounded-lg border backdrop-blur-sm transition md:hidden focus:outline-none focus:ring-2 ${isDarkFont
                 ? "border-slate-900/30 bg-slate-900/10 text-slate-900 hover:bg-slate-900/20 focus:ring-slate-900"
                 : "border-white/30 bg-white/10 text-white hover:bg-white/20 focus:ring-white"
-            }`}
+              }`}
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
