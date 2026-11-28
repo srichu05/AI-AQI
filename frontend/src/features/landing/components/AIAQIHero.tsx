@@ -1,13 +1,12 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { CloudShader } from "@/components/ui/cloud-shader";
 import type { TargetSample } from "@/components/ui/cloud-shader";
-import { Sparkles, ArrowRight, ShieldCheck, Activity, MapPin, Stethoscope } from "lucide-react";
 
 export function AIAQIHero() {
   const heroRef = useRef<HTMLElement>(null);
   const paragraphRef = useRef<HTMLParagraphElement>(null);
   const buttonRef = useRef<HTMLAnchorElement>(null);
-  
+
   // Independent refs for the 4 micro-feature items
   const featCDSSRef = useRef<HTMLSpanElement>(null);
   const featESPRef = useRef<HTMLSpanElement>(null);
@@ -112,7 +111,6 @@ export function AIAQIHero() {
       <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-4 pt-24 pb-16 text-center md:pt-28 md:pb-24">
         {/* Scientific Badge */}
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md shadow-sm">
-          <Sparkles className="h-3.5 w-3.5 text-sky-200" />
           <span>Hybrid Deep Learning & Environmental Health CDSS</span>
         </div>
 
@@ -128,13 +126,12 @@ export function AIAQIHero() {
         {/* 1. Subtitle / Value Proposition Paragraph */}
         <p
           ref={paragraphRef}
-          className={`mt-6 max-w-2xl text-base md:text-lg leading-relaxed transition-colors duration-300 ease-out ${
-            isParagraphBright
+          className={`mt-6 max-w-2xl text-base md:text-lg leading-relaxed transition-colors duration-300 ease-out ${isParagraphBright
               ? "text-sky-950 font-semibold drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)]"
               : "text-white/95 font-normal drop-shadow-md"
-          }`}
+            }`}
         >
-          AI-AQI fuses real-time IoT sensor telemetry, district-level GIS mapping, and 
+          AI-AQI fuses real-time IoT sensor telemetry, district-level GIS mapping, and
           multi-timestep deep learning to deliver calibrated air quality forecasts and personalized clinical risk guidance.
         </p>
 
@@ -146,20 +143,17 @@ export function AIAQIHero() {
             className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-bold text-sky-900 shadow-xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/95 hover:shadow-2xl focus:outline-none focus:ring-2 focus:ring-white"
           >
             <span>Explore AI-AQI System</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </a>
 
           {/* 2. Secondary CTA Button ("View Live Sensor Stream") */}
           <a
             ref={buttonRef}
             href="#dashboard"
-            className={`inline-flex items-center gap-2 rounded-full border px-7 py-3 text-sm font-semibold backdrop-blur-md transition-all duration-300 ease-out focus:outline-none focus:ring-2 ${
-              isButtonBright
+            className={`inline-flex items-center gap-2 rounded-full border px-7 py-3 text-sm font-semibold backdrop-blur-md transition-all duration-300 ease-out focus:outline-none focus:ring-2 ${isButtonBright
                 ? "text-sky-950 font-bold border-sky-900/60 bg-white/70 shadow-lg focus:ring-sky-900"
                 : "text-white border-white/40 bg-white/10 hover:bg-white/20 focus:ring-white/60"
-            }`}
+              }`}
           >
-            <Activity className={`h-4 w-4 transition-colors duration-300 ${isButtonBright ? "text-sky-950 stroke-[2.5]" : "text-sky-200"}`} />
             <span>View Live Sensor Stream</span>
           </a>
         </div>
@@ -169,13 +163,11 @@ export function AIAQIHero() {
           {/* Feature 1 */}
           <span
             ref={featCDSSRef}
-            className={`flex items-center gap-1.5 transition-colors duration-300 ease-out ${
-              brightnessMap.cdss
+            className={`flex items-center gap-1.5 transition-colors duration-300 ease-out ${brightnessMap.cdss
                 ? "text-sky-950 font-semibold drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]"
                 : "text-white/80 drop-shadow-sm"
-            }`}
+              }`}
           >
-            <ShieldCheck className={`h-3.5 w-3.5 transition-colors duration-300 ${brightnessMap.cdss ? "text-emerald-800 stroke-[2.5]" : "text-emerald-300"}`} />
             Clinical Decision Support
           </span>
 
@@ -184,13 +176,11 @@ export function AIAQIHero() {
           {/* Feature 2 */}
           <span
             ref={featESPRef}
-            className={`flex items-center gap-1.5 transition-colors duration-300 ease-out ${
-              brightnessMap.esp
+            className={`flex items-center gap-1.5 transition-colors duration-300 ease-out ${brightnessMap.esp
                 ? "text-sky-950 font-semibold drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]"
                 : "text-white/80 drop-shadow-sm"
-            }`}
+              }`}
           >
-            <Activity className={`h-3.5 w-3.5 transition-colors duration-300 ${brightnessMap.esp ? "text-sky-900 stroke-[2.5]" : "text-sky-200"}`} />
             ESP32 Sensor Fusion
           </span>
 
@@ -199,13 +189,11 @@ export function AIAQIHero() {
           {/* Feature 3 */}
           <span
             ref={featGISRef}
-            className={`flex items-center gap-1.5 transition-colors duration-300 ease-out ${
-              brightnessMap.gis
+            className={`flex items-center gap-1.5 transition-colors duration-300 ease-out ${brightnessMap.gis
                 ? "text-sky-950 font-semibold drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]"
                 : "text-white/80 drop-shadow-sm"
-            }`}
+              }`}
           >
-            <MapPin className={`h-3.5 w-3.5 transition-colors duration-300 ${brightnessMap.gis ? "text-amber-900 stroke-[2.5]" : "text-amber-200"}`} />
             30 District GIS Mapping
           </span>
 
@@ -214,13 +202,11 @@ export function AIAQIHero() {
           {/* Feature 4 */}
           <span
             ref={featHealthRef}
-            className={`flex items-center gap-1.5 transition-colors duration-300 ease-out ${
-              brightnessMap.health
+            className={`flex items-center gap-1.5 transition-colors duration-300 ease-out ${brightnessMap.health
                 ? "text-sky-950 font-semibold drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]"
                 : "text-white/80 drop-shadow-sm"
-            }`}
+              }`}
           >
-            <Stethoscope className={`h-3.5 w-3.5 transition-colors duration-300 ${brightnessMap.health ? "text-indigo-900 stroke-[2.5]" : "text-indigo-200"}`} />
             Individualized Health Risk
           </span>
         </div>
